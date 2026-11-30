@@ -1,0 +1,541 @@
+{
+ "ok": true,
+ "latest": {
+  "briefing": "## 헤드라인\n- 한국장 **방어**: 1거래 리스크 0.25%, 파일럿 1건만\n- 미국장 **선별**: 리스크 0.5%, A+ 셋업 2건까지\n\n## 층별 점수\n| 시장 | L1 | L2 | L3 | L4 | 총점 |\n|---|---|---|---|---|---|\n| 코스피 | -1 | 0 | -1 | -1 | -0.25 |\n| 코스닥 | -2 | -1 | -1 | -1 | -1.15 |\n| S&P | +1 | +1 | 0 | 0 | +0.6 |\n| 나스닥 | +1 | 0 | 0 | 0 | +0.45 |\n\n## 판정을 뒤집을 조건\n1. 외국인 순매수 전환 + 코스피 21EMA 회복\n2. S&P 6,780 이탈",
+  "dashboard": {
+   "judged_at": "2026-11-30T08:24",
+   "collected_at": "2026-11-30T08:20",
+   "markets": [
+    {
+     "id": "KOSPI",
+     "grade": "방어",
+     "rule_grade": "방어",
+     "total_score": -0.25,
+     "headline": "200일선 위지만 21EMA 아래, 외국인 4일 연속 순매도",
+     "layers": [
+      {
+       "layer": "L1",
+       "score": -1,
+       "evidence": "종가가 21EMA를 1.8% 밑돌고 스윙 구조는 LH/HL 수렴. ADX 22, CHOP 54로 전환 구간",
+       "confidence": "중"
+      },
+      {
+       "layer": "L2",
+       "score": 0,
+       "evidence": "상승 345, 하락 486. 시총 상위 2종목 비중 47%로 지수가 반도체에 기댐",
+       "confidence": "중"
+      },
+      {
+       "layer": "L3",
+       "score": -1,
+       "evidence": "VKOSPI 선물 27.4, 풋 OI 1.12배. 395 맥스페인, 390 아래 풋 OI 밀집",
+       "confidence": "중"
+      },
+      {
+       "layer": "L4",
+       "score": -1,
+       "evidence": "외국인 5일 누적 -1.57조, 선물 베이시스 +0.6 콘탱고 유지",
+       "confidence": "상"
+      },
+      {
+       "layer": "L5",
+       "score": 1,
+       "evidence": "일봉 RSI 일반 강세 다이버전스 미확인(확인선 2,612)",
+       "confidence": "중"
+      },
+      {
+       "layer": "L6",
+       "score": 0,
+       "evidence": "원/달러 1년 상위 백분위, 12/10 옵션 만기 D-10",
+       "confidence": "중"
+      }
+     ],
+     "adjustment": null,
+     "options_read": "코스피200 옵션은 풋 미결제가 콜보다 12% 많고 390 이하에 몰려 있다. 딜러 감마는 현재가 부근에서 음(-)이라 400 아래로 밀리면 하락폭이 커지기 쉽다. 위로는 415~420에 콜 OI 벽이 있어 반등이 그 부근에서 막힐 가능성이 크다. 만기 주(12/8~12/10)에는 395 맥스페인 쪽으로 끌려갈 수 있다.",
+     "key_levels": [
+      {
+       "price": 2612,
+       "type": "스윙",
+       "meaning": "돌파 시 강세 다이버전스 확인, 선별로 상향 검토"
+      },
+      {
+       "price": 2548,
+       "type": "이평선",
+       "meaning": "21EMA. 종가 회복이 첫 조건"
+      },
+      {
+       "price": 2480,
+       "type": "풋월",
+       "meaning": "K200 390 환산. 이탈 시 관망"
+      }
+     ],
+     "divergences": [
+      {
+       "indicator": "RSI",
+       "timeframe": "일봉",
+       "type": "일반 강세",
+       "status": "미확인"
+      }
+     ],
+     "invalidation": "외국인 순매수 전환과 2,548 종가 회복이 같이 나오면 선별로 상향. 2,480 종가 이탈 시 관망.",
+     "overrides": [],
+     "volume": {
+      "last_vs_50d_avg": 1.34,
+      "avg5_vs_50d_avg": 1.12,
+      "last_day": {
+       "chg_pct": -1.1
+      },
+      "up_down_volume_ratio_50d": 0.78,
+      "accumulation_days_25d": 3,
+      "distribution_days_25d": 6,
+      "breadth_ud_1d": 0.62,
+      "obv": {
+       "above_ema20": false,
+       "slope_10d": "하락",
+       "divergence_20d": null
+      },
+      "turnover": {
+       "avg20": 118000,
+       "avg20_vs_avg60": 1.18
+      },
+      "anchored_vwap": {
+       "from_swing_low": {
+        "anchor": "2026-10-14",
+        "vwap": 2531.4,
+        "dist_pct": 0.6
+       },
+       "from_swing_high": {
+        "anchor": "2026-11-06",
+        "vwap": 2602.8,
+        "dist_pct": -2.2
+       }
+      }
+     }
+    },
+    {
+     "id": "KOSDAQ",
+     "grade": "관망",
+     "rule_grade": "관망",
+     "total_score": -1.15,
+     "headline": "200일선 아래 LH/LL 하락 구조, 반등 시도 실패 반복",
+     "layers": [
+      {
+       "layer": "L1",
+       "score": -2,
+       "evidence": "50·200일선 모두 아래, 200일선 기울기 음수",
+       "confidence": "상"
+      },
+      {
+       "layer": "L2",
+       "score": -1,
+       "evidence": "-5% 이상 하락 종목 210개",
+       "confidence": "중"
+      },
+      {
+       "layer": "L3",
+       "score": -1,
+       "evidence": "코스닥150 옵션은 거래가 적어 판단 제외",
+       "confidence": "하"
+      },
+      {
+       "layer": "L4",
+       "score": -1,
+       "evidence": "기관 5일 연속 순매도",
+       "confidence": "중"
+      },
+      {
+       "layer": "L5",
+       "score": 0,
+       "evidence": "RSI 38, 하락장 범위에서 60 저항 미도달",
+       "confidence": "중"
+      },
+      {
+       "layer": "L6",
+       "score": 0,
+       "evidence": "특이 일정 없음",
+       "confidence": "중"
+      }
+     ],
+     "adjustment": null,
+     "options_read": "코스닥150 옵션은 거래가 적어 해석 근거로 쓰지 않는다. 코스피200 쪽 음의 감마가 지수 전반 변동성을 키우는 구간이라 코스닥 개별주 돌파 실패 확률이 높다.",
+     "key_levels": [
+      {
+       "price": 742,
+       "type": "이평선",
+       "meaning": "50일선. 회복 전까지 관망"
+      },
+      {
+       "price": 701,
+       "type": "스윙",
+       "meaning": "직전 저점. 이탈 시 하락 가속"
+      }
+     ],
+     "divergences": [],
+     "invalidation": "742 회복과 FTD(4일차 이후 +1.25% 거래량 증가)가 나오면 방어로 상향.",
+     "overrides": [
+      "KOSDAQ: L1<0인데 상향 조정(방어) → 관망"
+     ],
+     "volume": {
+      "last_vs_50d_avg": 0.91,
+      "avg5_vs_50d_avg": 0.88,
+      "last_day": {
+       "chg_pct": -0.7
+      },
+      "up_down_volume_ratio_50d": 0.71,
+      "accumulation_days_25d": 2,
+      "distribution_days_25d": 5,
+      "breadth_ud_1d": 0.55,
+      "obv": {
+       "above_ema20": false,
+       "slope_10d": "하락",
+       "divergence_20d": null
+      },
+      "turnover": {
+       "avg20": 71000,
+       "avg20_vs_avg60": 0.93
+      },
+      "anchored_vwap": {
+       "from_swing_high": {
+        "anchor": "2026-10-30",
+        "vwap": 768.2,
+        "dist_pct": -5.4
+       }
+      }
+     }
+    },
+    {
+     "id": "SPX",
+     "grade": "선별",
+     "rule_grade": "선별",
+     "total_score": 0.6,
+     "headline": "50일선 위 회복, 감마 플립 위에서 변동 억제 구간",
+     "layers": [
+      {
+       "layer": "L1",
+       "score": 1,
+       "evidence": "종가가 50일선 위 1.2%, 200일선 기울기 양수. 디스트리뷰션 데이 3일",
+       "confidence": "중"
+      },
+      {
+       "layer": "L2",
+       "score": 1,
+       "evidence": "50일선 위 종목 61%, 5일 전 48%에서 개선",
+       "confidence": "상"
+      },
+      {
+       "layer": "L3",
+       "score": 0,
+       "evidence": "VIX 콘탱고, P/C 0.92. 감마 양(+)",
+       "confidence": "중"
+      },
+      {
+       "layer": "L4",
+       "score": 0,
+       "evidence": "거래량 동반 상승 2일",
+       "confidence": "중"
+      },
+      {
+       "layer": "L5",
+       "score": 1,
+       "evidence": "주봉 MACD 히스토그램 상승 전환",
+       "confidence": "중"
+      },
+      {
+       "layer": "L6",
+       "score": 0,
+       "evidence": "12/10 FOMC 대기",
+       "confidence": "중"
+      }
+     ],
+     "adjustment": null,
+     "options_read": "SPY 체인 기준 딜러는 양(+) 감마라 현재가 주변에서 급등락이 눌린다. 감마 플립은 지수 6,780 부근, 그 아래로 내려가면 변동이 커지는 구간으로 바뀐다. 콜월 6,950이 단기 상단 역할을 한다.",
+     "key_levels": [
+      {
+       "price": 6950,
+       "type": "콜월",
+       "meaning": "단기 상단. 돌파 시 공격 검토"
+      },
+      {
+       "price": 6780,
+       "type": "감마플립",
+       "meaning": "이탈 시 방어로 하향"
+      },
+      {
+       "price": 6690,
+       "type": "이평선",
+       "meaning": "50일선"
+      }
+     ],
+     "divergences": [
+      {
+       "indicator": "MACD",
+       "timeframe": "주봉",
+       "type": "히든 강세",
+       "status": "확인"
+      }
+     ],
+     "invalidation": "6,780 종가 이탈 또는 디스트리뷰션 데이 5일 도달 시 방어.",
+     "overrides": [
+      "SPX: 총점 재계산 0.5 → 0.6"
+     ],
+     "volume": {
+      "last_vs_50d_avg": 1.08,
+      "avg5_vs_50d_avg": 1.02,
+      "last_day": {
+       "chg_pct": 0.8
+      },
+      "up_down_volume_ratio_50d": 1.14,
+      "accumulation_days_25d": 6,
+      "distribution_days_25d": 3,
+      "breadth_ud_1d": 1.9,
+      "breadth_ud_10d": 1.3,
+      "obv": {
+       "above_ema20": true,
+       "slope_10d": "상승",
+       "divergence_20d": null
+      },
+      "anchored_vwap": {
+       "from_swing_low": {
+        "anchor": "2026-11-13",
+        "vwap": 6712.5,
+        "dist_pct": 1.9
+       },
+       "from_max_volume_60d": {
+        "anchor": "2026-10-17",
+        "vwap": 6745.0,
+        "dist_pct": 1.4
+       }
+      }
+     }
+    },
+    {
+     "id": "NDX",
+     "grade": "선별",
+     "rule_grade": "선별",
+     "total_score": 0.45,
+     "headline": "반도체 주도 회복, 다만 동일가중 대비 시총가중 쏠림",
+     "layers": [
+      {
+       "layer": "L1",
+       "score": 1,
+       "evidence": "21EMA 위, HH/HL 상승 구조 회복",
+       "confidence": "중"
+      },
+      {
+       "layer": "L2",
+       "score": 0,
+       "evidence": "QQQE/QQQ 20일 -1.4%로 상위 종목 쏠림",
+       "confidence": "중"
+      },
+      {
+       "layer": "L3",
+       "score": 0,
+       "evidence": "QQQ 감마 플립 근처, 0DTE 비중 높음",
+       "confidence": "하"
+      },
+      {
+       "layer": "L4",
+       "score": 0,
+       "evidence": "뚜렷한 방향 없음",
+       "confidence": "하"
+      },
+      {
+       "layer": "L5",
+       "score": 1,
+       "evidence": "일봉 RSI 58, 상승장 범위 진입",
+       "confidence": "중"
+      },
+      {
+       "layer": "L6",
+       "score": 0,
+       "evidence": "NVDA 실적 소화 완료",
+       "confidence": "중"
+      }
+     ],
+     "adjustment": null,
+     "options_read": "QQQ 감마 플립이 현재가와 0.4% 차이라 작은 하락에도 음의 감마 구간으로 넘어간다. 0DTE 거래 비중이 높아 장중 흔들림이 크게 나올 수 있다.",
+     "key_levels": [
+      {
+       "price": 24800,
+       "type": "콜월",
+       "meaning": "상단"
+      },
+      {
+       "price": 24350,
+       "type": "감마플립",
+       "meaning": "이탈 시 방어"
+      }
+     ],
+     "divergences": [],
+     "invalidation": "24,350 이탈 시 방어. QQQE/QQQ 반등 시 공격 검토.",
+     "overrides": [],
+     "volume": {
+      "last_vs_50d_avg": 1.02,
+      "avg5_vs_50d_avg": 0.97,
+      "last_day": {
+       "chg_pct": 1.1
+      },
+      "up_down_volume_ratio_50d": 1.06,
+      "accumulation_days_25d": 5,
+      "distribution_days_25d": 4,
+      "breadth_ud_1d": 1.4,
+      "breadth_ud_10d": 0.96,
+      "obv": {
+       "above_ema20": true,
+       "slope_10d": "상승",
+       "divergence_20d": "약세: 가격은 20일 신고가, OBV는 미달"
+      },
+      "anchored_vwap": {
+       "from_swing_low": {
+        "anchor": "2026-11-13",
+        "vwap": 24120.0,
+        "dist_pct": 2.3
+       }
+      }
+     }
+    }
+   ],
+   "cross_market": "미국 반등이 한국으로 이어지지 않는 이유는 외국인 현물 매도와 원화 약세. 반도체 2종목이 지수를 떠받치는 구조.",
+   "trade_rules": {
+    "allowed_setups": [
+     "주도 섹터 VCP 돌파(파일럿)",
+     "미국: 50일선 위 주도주 눌림목"
+    ],
+    "forbidden": [
+     "손절 후 당일 재진입",
+     "코스닥 소형주 돌파 추격",
+     "만기 주 오버나잇 비중 확대"
+    ]
+   },
+   "events": [
+    {
+     "date": "2026-12-05",
+     "name": "미국 11월 고용",
+     "impact": "고"
+    },
+    {
+     "date": "2026-12-10",
+     "name": "FOMC 결과 발표",
+     "impact": "고"
+    },
+    {
+     "date": "2026-12-10",
+     "name": "코스피200 옵션 만기(쿼드러플 위칭)",
+     "impact": "중"
+    }
+   ],
+   "web_filled": [
+    {
+     "item": "외국인 K200 선물 순매수",
+     "value": "-3,412계약",
+     "source": "예시 출처",
+     "date": "2026-11-27"
+    }
+   ],
+   "missing_data": [
+    {
+     "item": "투자자별 콜·풋 순매수",
+     "why": "검색 결과 없음"
+    }
+   ],
+   "collection_errors": [
+    {
+     "item": "외국인 K200 선물 순매수(일별·누적)",
+     "error": "자동 수집 미지원 → 웹 검색 보완"
+    }
+   ],
+   "circuit_breaker": {
+    "KR": {
+     "session": "KR",
+     "base_grade": "방어",
+     "risk_per_trade_pct": 0.25,
+     "max_new_trades": 1,
+     "trades_used": 0,
+     "daily_stop_count": {
+      "used": 0,
+      "limit": 1
+     },
+     "daily_loss_pct": {
+      "used": 0,
+      "limit": 0.5
+     },
+     "weekly_loss_pct": {
+      "used": 1.1,
+      "limit": 1.5
+     },
+     "triggered": false,
+     "reason": null
+    },
+    "US": {
+     "session": "US",
+     "base_grade": "선별",
+     "risk_per_trade_pct": 0.5,
+     "max_new_trades": 2,
+     "trades_used": 0,
+     "daily_stop_count": {
+      "used": 0,
+      "limit": 2
+     },
+     "daily_loss_pct": {
+      "used": 0,
+      "limit": 1.5
+     },
+     "weekly_loss_pct": {
+      "used": 0,
+      "limit": 3.0
+     },
+     "triggered": false,
+     "reason": null
+    }
+   },
+   "account": {
+    "drawdown_from_peak_pct": -4.2,
+    "grade_cap_from_drawdown": null,
+    "weekly_grade_cap": null
+   }
+  }
+ },
+ "status": {
+  "state": "done"
+ },
+ "account": {
+  "equity": 53640000,
+  "peak_equity": 56000000,
+  "drawdown_from_peak_pct": -4.21,
+  "kr": {
+   "today_pnl_pct": 0,
+   "week_pnl_pct": -1.1,
+   "today_stopouts": 0,
+   "today_new_trades": 0
+  },
+  "us": {
+   "today_pnl_pct": 0,
+   "week_pnl_pct": 0.4,
+   "today_stopouts": 0,
+   "today_new_trades": 0
+  }
+ },
+ "history": [],
+ "options": {
+  "QQQ": {
+   "price": 650.99,
+   "max_pain": 635,
+   "pc_volume": 1.03,
+   "pc_oi": 1.09,
+   "call_share_volume_pct": 49,
+   "call_share_oi_pct": 48,
+   "call_share_premium_pct": 50,
+   "total_volume_m": 5.57,
+   "vol_vs_3d_pct": 91.6,
+   "vol_vs_7d_pct": 91.9,
+   "vol_vs_30d_pct": 100.7,
+   "call_wall": 720,
+   "put_wall": 655,
+   "gamma_flip": 659.68,
+   "net_gex_b": -2.0,
+   "nearest_expiry": "11/27",
+   "data_updated_at": "2026-11-28 03:05",
+   "entered_at": "2026-11-30T08:10"
+  }
+ }
+}
