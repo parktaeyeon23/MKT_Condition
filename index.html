@@ -314,7 +314,13 @@ legend{font-weight:700;margin-bottom:8px}
 
   // ---------- 저장소(브라우저)
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('mcd.' + k)); localStorage.setItem('mcd.' + k, JSON.stringify(v)); } catch (e) { return null; } }
-  function cfg() { return store('cfg') || {}; }
+  var DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwMqXRWH8wnAU1M_sUIqIs_AxrWawkf3rYKccX00UdaTO1M-Tb1jlmQB_fLx4Q_NIdw/exec';
+  function cfg() {
+    var c = store('cfg') || {};
+    var u = String(c.url || '').replace(/\s+/g, '');
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)) u = DEFAULT_URL;
+    return { url: u, token: String(c.token || '').trim() };
+  }
 
   // ---------- 출력 안전
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -348,10 +354,12 @@ legend{font-weight:700;margin-bottom:8px}
   function api(action, extra) {
     if (S.demo) return Promise.reject(new Error('예시 모드에서는 서버를 호출하지 않습니다'));
     var c = cfg();
-    if (!c.url || !c.token) return Promise.reject(new Error('설정에서 GAS 주소와 비밀번호를 먼저 넣어주세요'));
+    if (!c.token) return Promise.reject(new Error('설정 탭에서 비밀번호를 먼저 넣어주세요'));
     var body = Object.assign({ action: action, token: c.token }, extra || {});
-    return fetch(c.url, { method: 'POST', body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
+    return fetch(c.url, { method: 'POST', body: JSON.stringify(body), credentials: 'omit', redirect: 'follow' })
+      .catch(function (e) { throw new Error('서버에 연결하지 못했습니다 (' + e.message + '). 인터넷 연결이나 광고 차단 기능을 확인해 주세요'); })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error('서버 응답을 읽지 못했습니다: ' + t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 120)); } })
       .then(function (j) {
         if (!j.ok) throw new Error(j.error === 'unauthorized' ? '비밀번호가 맞지 않습니다' : j.error);
         return j;
@@ -672,7 +680,8 @@ legend{font-weight:700;margin-bottom:8px}
   $('#acctForm').addEventListener('submit', function (e) { e.preventDefault(); saveAccount(readAccountForm(), '계좌 상태를 저장했습니다.'); });
   $('#setForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    store('cfg', { url: $('#gasUrl').value.trim(), token: $('#gasToken').value.trim() });
+    store('cfg', { url: $('#gasUrl').value.replace(/\s+/g, ''), token: $('#gasToken').value.trim() });
+    $('#gasUrl').value = cfg().url;
     S.demo = false; $('#demoBanner').classList.add('hidden');
     show('home'); load();
   });
@@ -705,7 +714,7 @@ legend{font-weight:700;margin-bottom:8px}
   // ---------- 시작
   S.session = defaultSession();
   $$('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.session === S.session)); });
-  var c = cfg(); $('#gasUrl').value = c.url || ''; $('#gasToken').value = c.token || '';
+  var c = cfg(); $('#gasUrl').value = c.url; $('#gasToken').value = c.token || '';
   S.chat = store('chat') || [];
   renderChat();
   if (S.demo) $('#demoBanner').classList.remove('hidden');
