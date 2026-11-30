@@ -130,6 +130,8 @@ details[open] summary::after{content:"접기"}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .btn.upload{display:inline-block;border-radius:var(--r-md);padding:11px 16px}
+.pastebox{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:16px;border:1.5px dashed var(--line, #3a4350);border-radius:var(--r-md);cursor:pointer;outline:none}
+.pastebox:focus-visible,.pastebox.drag{border-color:currentColor;border-style:solid}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
 .stepper button{border:0;background:transparent;width:44px;height:44px;font-size:20px}
 .stepper output{flex:1;text-align:center;font-weight:700}
@@ -233,7 +235,11 @@ legend{font-weight:700;margin-bottom:8px}
       <button type="button" data-opt="QQQ" aria-pressed="false">QQQ</button>
     </div>
     <p class="small muted" id="optLast"></p>
-    <label class="btn upload" for="optShot">스크린샷으로 채우기</label>
+    <div class="pastebox" id="pasteBox" tabindex="0" role="button" aria-label="캡처 이미지 붙여넣기">
+      <strong>캡처를 붙여넣으세요</strong>
+      <span class="small muted">Win+Shift+S로 캡처한 뒤 이 페이지에서 Ctrl+V. 이미지 파일을 끌어다 놓아도 돼요.</span>
+    </div>
+    <label class="btn upload" for="optShot">파일에서 고르기</label>
     <input type="file" id="optShot" accept="image/*" class="visually-hidden">
     <form class="form" id="optForm" style="margin-top:14px">
       <div class="grid2">
@@ -685,10 +691,10 @@ legend{font-weight:700;margin-bottom:8px}
     S.demo = false; $('#demoBanner').classList.add('hidden');
     show('home'); load();
   });
-  $('#optShot').addEventListener('change', function () {
-    var f = this.files && this.files[0]; this.value = '';
-    if (!f) return;
+  function readShot(f) {
+    if (!f || !/^image\//.test(f.type)) { setStatus('이미지가 아니에요. 캡처한 이미지를 붙여넣어 주세요.', true); return; }
     if (S.demo) { setStatus('예시 모드에서는 스크린샷을 읽지 않습니다.'); return; }
+    if ($('#view-account').classList.contains('hidden')) show('account');
     setStatus('스크린샷을 읽는 중… (10~20초)');
     shrink(f).then(function (b64) { return api('options_read', { image: b64, media_type: 'image/jpeg' }); })
       .then(function (j) {
@@ -699,7 +705,23 @@ legend{font-weight:700;margin-bottom:8px}
         setStatus('');
         $('#optHead').scrollIntoView({ behavior: 'smooth' });
       }).catch(function (e) { setStatus('스크린샷을 읽지 못했습니다: ' + e.message, true); });
+  }
+  $('#optShot').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) readShot(f); });
+  document.addEventListener('paste', function (e) {
+    var t = e.target; if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && t.id !== 'optShot') {
+      var hasImg = [].some.call((e.clipboardData && e.clipboardData.items) || [], function (it) { return /^image\//.test(it.type); });
+      if (!hasImg) return;
+    }
+    var items = (e.clipboardData && e.clipboardData.items) || [], f = null;
+    for (var i = 0; i < items.length; i++) if (/^image\//.test(items[i].type)) { f = items[i].getAsFile(); break; }
+    if (!f) return;
+    e.preventDefault(); readShot(f);
   });
+  var pb = $('#pasteBox');
+  pb.addEventListener('click', function () { pb.focus(); setStatus('이제 Ctrl+V로 붙여넣으세요.'); });
+  ['dragenter', 'dragover'].forEach(function (ev) { pb.addEventListener(ev, function (e) { e.preventDefault(); pb.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { pb.addEventListener(ev, function () { pb.classList.remove('drag'); }); });
+  pb.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readShot(f); });
   $('#optForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (S.demo) { setStatus('예시 모드라 저장되지 않습니다.'); return; }
